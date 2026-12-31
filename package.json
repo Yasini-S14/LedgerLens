@@ -1,0 +1,29 @@
+{
+  "name": "ledgerlens",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "LedgerLens — Editorial-fintech MCA financial intelligence dossier for FileSure",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test:engine": "node --experimental-strip-types scripts/verifyEngine.ts",
+    "preview": "vite preview --port 4173"
+  },
+  "dependencies": {
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.15.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}

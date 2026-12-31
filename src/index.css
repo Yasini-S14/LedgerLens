@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #111827;
+  --color-navy-soft: #1e293b;
+  --color-navy-muted: #334155;
+  --color-ivory: #f7f4ed;
+  --color-ivory-card: #ffffff;
+  --color-ivory-subtle: #f0ebe0;
+  --color-ivory-border: #e1d9ca;
+  --color-ivory-border-strong: #cfc4b0;
+  --color-emerald-brand: #1e8a76;
+  --color-emerald-soft: #e6f3f0;
+  --color-brass: #c79a5b;
+  --color-brass-soft: #f7efe2;
+  --color-coral: #d97757;
+  --color-coral-soft: #faece7;
+
+  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-navy);
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-navy);
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  input,
+  select {
+    outline-color: var(--color-emerald-brand);
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle editorial paper divider */
+.editorial-rule {
+  border-color: var(--color-ivory-border);
+}
+
+/* Custom hairline scrollbar for wide audit tables */
+.ledger-scroll::-webkit-scrollbar {
+  height: 7px;
+  width: 7px;
+}
+
+.ledger-scroll::-webkit-scrollbar-track {
+  background: var(--color-ivory-subtle);
+  border-radius: 999px;
+}
+
+.ledger-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-ivory-border-strong);
+  border-radius: 999px;
+}
+
+.ledger-scroll::-webkit-scrollbar-thumb:hover {
+  background: #a89b84;
+}
+
+/* Subtle section highlight on anchor navigation */
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Clean print support for CA / Lawyer dossier export */
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  section {
+    break-inside: avoid;
+  }
+}
